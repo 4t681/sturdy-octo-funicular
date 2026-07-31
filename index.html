@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>江西信息应用职业技术学院·共青校区新生攻略</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            overflow-x: hidden;
+            padding-bottom: 40px;
+        }
+
+        /* 顶部导航 */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 100;
+            padding-top: env(safe-area-inset-top);
+            height: calc(50px + env(safe-area-inset-top));
+        }
+        .top-bar .close-btn, .top-bar .more-btn {
+            font-size: 22px;
+            width: 30px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* 头部横幅 */
+        .header-banner {
+            padding-top: calc(50px + env(safe-area-inset-top));
+            background: linear-gradient(180deg, #4a6fa5 0%, #7a9bc7 100%);
+            color: #fff;
+            text-align: center;
+            padding-bottom: 60px;
+            position: relative;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 6px 20px;
+            font-size: 14px;
+            margin: 20px 0 15px;
+            color: #ffd700;
+        }
+        .school-name {
+            font-size: 32px;
+            font-weight: bold;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        .school-ename {
+            font-size: 14px;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .motto {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border-radius: 25px;
+            padding: 8px 30px;
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: #ffd700;
+        }
+        .header-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: #f5f7fa;
+            border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+        }
+
+        /* 数据统计栏 */
+        .data-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            margin: -20px 15px 20px;
+            border-radius: 16px;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+        }
+        .data-item { text-align: center; }
+        .data-num {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c5282;
+            margin-bottom: 4px;
+        }
+        .data-text { font-size: 13px; color: #666; }
+
+        /* 板块通用 */
+        .section {
+            margin-bottom: 25px;
+            padding: 0 15px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+            margin-left: 10px;
+        }
+        .section-title .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .card-item {
+            width: calc(33.33% - 8px);
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 8px;
+            text-align: center;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            cursor: pointer;
+        }
+        .card-item:active { transform: scale(0.96); }
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 10px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        /* 板块配色 */
+        .sec-red .icon, .sec-red .card-icon { background: #ffe8e8; }
+        .sec-green .icon, .sec-green .card-icon { background: #e8f5e9; }
+        .sec-blue .icon, .sec-blue .card-icon { background: #e3f2fd; }
+        .sec-purple .icon, .sec-purple .card-icon { background: #f3e5f5; }
+        .sec-yellow .icon, .sec-yellow .card-icon { background: #fff8e1; }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .card-sub {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.3;
+        }
+
+        /* 黄色引流横幅 */
+        .banner-yellow {
+            margin: 0 15px 20px;
+            background: #e6b800;
+            border-radius: 16px;
+            padding: 18px 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        .banner-yellow .banner-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .banner-yellow h4 { font-size: 18px; margin-bottom: 4px; }
+        .banner-yellow p { font-size: 13px; opacity: 0.9; line-height: 1.4; }
+        .banner-yellow .arrow { font-size: 20px; opacity: 0.8; }
+
+        /* 答疑大按钮 */
+        .qa-block {
+            margin: 0 15px 30px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            color: #fff;
+            cursor: pointer;
+        }
+        .qa-block .qa-mark {
+            font-size: 36px;
+            color: #ef4444;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .qa-block h3 { font-size: 22px; margin-bottom: 6px; }
+        .qa-block p { font-size: 14px; opacity: 0.9; }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 10px 20px 30px;
+        }
+        .footer h3 { font-size: 24px; color: #1e3a8a; margin-bottom: 10px; }
+        .footer .motto-footer {
+            color: #b8860b;
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+        .footer .ename { font-size: 13px; color: #888; margin-bottom: 8px; }
+        .footer .copyright { font-size: 12px; color: #aaa; line-height: 1.5; }
+
+        /* 悬浮按钮 */
+        .float-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 40px;
+            width: 60px;
+            height: 60px;
+            background: #1e3a8a;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 999;
+            cursor: pointer;
+        }
+
+        /* ========== 底部弹窗核心样式 ========== */
+        .sheet-mask {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            display: none;
+        }
+        .sheet-box {
+            position: fixed;
+            bottom: 0; left: 0;
+            width: 100%;
+            max-height: 80vh;
+            background: #fff;
+            border-radius: 20px 20px 0 0;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 10000;
+            overflow-y: auto;
+        }
+        .sheet-box.show { transform: translateY(0); }
+        .sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 10;
+        }
+        .sheet-title { font-size: 22px; font-weight: 600; }
+        .sheet-close {
+            width: 32px; height: 32px;
+            background: #f5f7fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+        }
+        .sheet-content {
+            padding: 20px;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #444;
+        }
+        .sheet-content h4 {
+            font-size: 17px;
+            color: #2c5282;
+            margin: 15px 0 8px;
+        }
+        .sheet-content p { margin-bottom: 8px; }
+        .sheet-content .item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .sheet-content .item-label {
+            color: #4a90e2;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        /* 百问百答 */
+        .qa-search {
+            width: 100%;
+            height: 48px;
+            border: none;
+            background: #f5f7fa;
+            border-radius: 24px;
+            padding: 0 20px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .qa-count {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .qa-item { border-bottom: 1px solid #f0f0f0; }
+        .qa-question {
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 16px;
+            color: #1e3a8a;
+            font-weight: 500;
+        }
+        .qa-question .arrow {
+            color: #888;
+            transition: transform 0.2s;
+        }
+        .qa-item.active .qa-question .arrow { transform: rotate(90deg); }
+        .qa-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .qa-item.active .qa-answer {
+            max-height: 300px;
+            padding-bottom: 15px;
+        }
+
+        /* 引流弹窗 */
+        .popup-mask {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 30px;
+        }
+        .popup-box {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px 20px 25px;
+            text-align: center;
+            animation: popupIn 0.3s ease;
+        }
+        @keyframes popupIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .popup-avatar {
+            width: 80px; height: 80px;
+            margin: 0 auto 15px;
+            background: #e6b800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .popup-avatar .chat-icon {
+            width: 40px; height: 32px;
+            background: #fff;
+            border-radius: 8px;
+            position: relative;
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .popup-avatar .chat-icon::after {
+            content: '';
+            position: absolute;
+            bottom: -6px; left: 12px;
+            border-left: 6px solid transparent;
+            border-top: 8px solid #fff;
+        }
+        .popup-title { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+        .popup-desc { font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+        .wx-box {
+            border: 2px dashed #4a90e2;
+            border-radius: 12px;
+            padding: 15px 10px;
+            margin-bottom: 20px;
+            background: #f5f9ff;
+        }
+        .wx-label { font-size: 13px; color: #888; margin-bottom: 6px; }
+        .wx-number {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2c5282;
+            margin-bottom: 6px;
+        }
+        .wx-tip { font-size: 12px; color: #999; }
+        .copy-btn {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(90deg, #1e5799, #2989d8);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .close-text { font-size: 15px; color: #888; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <div class="top-bar">
+        <div class="close-btn" onclick="history.back()">✕</div>
+        <div style="font-size:17px;">江西信息应用职业技术学院·新生攻略</div>
+        <div class="more-btn">⋯</div>
+    </div>
+
+    <!-- 头部横幅 -->
+    <div class="header-banner">
+        <div class="tag">2026级新生攻略</div>
+        <div class="school-name">江西信息应用职业技术学院</div>
+        <div class="school-ename">JIANGXI VOCATIONAL & TECHNICAL COLLEGE OF INFORMATION APPLICATION</div>
+        <div class="motto">诚信 博学 创新 求实</div>
+    </div>
+
+    <!-- 数据统计 -->
+    <div class="data-bar">
+        <div class="data-item"><div class="data-num">3</div><div class="data-text">校区</div></div>
+        <div class="data-item"><div class="data-num">8</div><div class="data-text">院系</div></div>
+        <div class="data-item"><div class="data-num">1956</div><div class="data-text">建校</div></div>
+        <div class="data-item"><div class="data-num">100</div><div class="data-text">答疑</div></div>
+    </div>
+
+    <!-- 新生必读 -->
+    <div class="section sec-red">
+        <h3 class="section-title"><span class="icon">📕</span>新生必读</h3>
+        <div class="card-grid">
+            <div class="card-item" onclick="openSheet('notice')">
+                <div class="card-icon">📋</div>
+                <div class="card-title">开学须知</div>
+                <div class="card-sub">报到时间流程</div>
+            </div>
+            <div class="card-item" onclick="openSheet('list')">
+                <div class="card-icon">🎒</div>
+                <div class="card-title">必备清单</div>
+                <div class="card-sub">带齐不慌张</div>
+            </div>
+            <div class="card-item" onclick="openSheet('traffic')">
+                <div class="card-icon">🚌</div>
+                <div class="card-title">校区交通</div>
+                <div class="card-sub">怎么到学校</div>
+            </div>
+            <div class="card-item" onclick="openSheet('military')">
+                <div class="card-icon">🎖️</div>
+                <div class="card-title">军训贴士</div>
+                <div class="card-sub">军训不怕晒</div>
+            </div>                                                                                                                                                                                                         
+<div class="card-item" onclick="openSheet('app')">
+                <div class="card-icon">📲</div>
+                <div class="card-title">常用软件</div>
+                <div class="card-sub">必备APP</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 校园生活 -->
+    <div class="section sec-green">
+        <h3 class="section-title"><span class="icon">🏡</span>校园生活</h3>
+        <div class="card-grid">
+            <div class="card-item" onclick="openSheet('canteen')">
+                <div class="card-icon">🍜</div>
+                <div class="card-title">食堂指南</div>
+                <div class="card-sub">经济实惠</div>
+            </div>
+            <div class="card-item" onclick="openSheet('dorm')">
+                <div class="card-icon">🛏️</div>
+                <div class="card-title">宿舍浴室</div>
+                <div class="card-sub">宿舍条件</div>
+            </div>
+            <div class="card-item" onclick="openSheet('express')">
+                <div class="card-icon">📦</div>
+                <div class="card-title">快递收发</div>
+                <div class="card-sub">取件地址</div>
+            </div>
+            <div class="card-item" onclick="openSheet('service')">
+                <div class="card-icon">🏪</div>
+                <div class="card-title">生活服务</div>
+                <div class="card-sub">打印超市</div>
+            </div>
+            <div class="card-item" onclick="openSheet('hospital')">
+                <div class="card-icon">🏥</div>
+                <div class="card-title">就医指南</div>
+                <div class="card-sub">校医院在哪</div>
+            </div>
+            <div class="card-item" onclick="openSheet('play')">
+                <div class="card-icon">🎪</div>
+                <div class="card-title">周边玩乐</div>
+                <div class="card-sub">周末好去处</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学业发展 -->
+    <div class="section sec-blue">
+        <h3 class="section-title"><span class="icon">📚</span>学业发展</h3>
+        <div class="card-grid">
+            <div class="card-item" onclick="openSheet('department')">
+                <div class="card-icon">🎓</div>
+                <div class="card-title">院系介绍</div>
+                <div class="card-sub">7系1部</div>
+            </div>
+            <div class="card-item" onclick="openSheet('credit')">
+                <div class="card-icon">📊</div>
+                <div class="card-title">绩点学分</div>
+                <div class="card-sub">学分制度</div>
+            </div>
+            <div class="card-item" onclick="openSheet('scholarship')">
+                <div class="card-icon">🏆</div>
+                <div class="card-title">奖助学金</div>
+                <div class="card-sub">最高8000/年</div>
+            </div>
+            <div class="card-item" onclick="openSheet('library')">
+                <div class="card-icon">📖</div>
+                <div class="card-title">图书馆</div>
+                <div class="card-sub">图书馆信息</div>
+            </div>
+            <div class="card-item" onclick="openSheet('building')">
+                <div class="card-icon">🏫</div>
+                <div class="card-title">教学楼</div>
+                <div class="card-sub">教学楼信息</div>
+            </div>
+            <a href="https://www.jxcia.com" target="_blank" class="card-item">
+                <div class="card-icon">🌐</div>
+                <div class="card-title">学校官网</div>
+                <div class="card-sub">官方网站</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 校园探索 -->
+    <div class="section sec-purple">
+        <h3 class="section-title"><span class="icon">🗺️</span>校园探索</h3>
+        <div class="card-grid">
+            <div class="card-item" onclick="openSheet('map')">
+                <div class="card-icon">🗺️</div>
+                <div class="card-title">校园地图</div>
+                <div class="card-sub">不迷路指南</div>
+            </div>
+            <div class="card-item" onclick="openSheet('scenery')">
+                <div class="card-icon">🌸</div>
+                <div class="card-title">校园美景</div>
+                <div class="card-sub">四季打卡</div>
+            </div>
+            <div class="card-item" onclick="openSheet('history')">
+                <div class="card-icon">🏛️</div>
+                <div class="card-title">校史回顾</div>
+                <div class="card-sub">从1956走来</div>
+            </div>
+            <div class="card-item" onclick="openSheet('song')">
+                <div class="card-icon">🎵</div>
+                <div class="card-title">校歌</div>
+                <div class="card-sub">江信院校歌</div>
+            </div>
+            <div class="card-item" onclick="openSheet('calendar')">
+                <div class="card-icon">📅</div>
+                <div class="card-title">校历</div>
+                <div class="card-sub">重要时间节点</div>
+            </div>
+            <div class="card-item" onclick="openSheet('club')">
+                <div class="card-icon">🎭</div>
+                <div class="card-title">社团组织</div>
+                <div class="card-sub">丰富课余生活</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 社交关注 -->
+    <div class="section sec-yellow">
+        <h3 class="section-title"><span class="icon">💬</span>社交关注</h3>
+        <div class="card-grid">
+            <div class="card-item" onclick="openSheet('official')">
+                <div class="card-icon">📱</div>
+                <div class="card-title">公众号</div>
+                <div class="card-sub">官方公众号</div>
+            </div>
+            <div class="card-item" onclick="openSheet('group')">
+                <div class="card-icon">👥</div>
+                <div class="card-title">新生群聊</div>
+                <div class="card-sub">找到组织</div>
+            </div>
+            <div class="card-item" onclick="showPopup()">
+                <div class="card-icon">❤️</div>
+                <div class="card-title">学长学姐</div>
+                <div class="card-sub">加V速来</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 黄色引流横幅 -->
+    <div class="banner-yellow" onclick="showPopup()">
+        <div class="banner-icon">💬</div>
+        <div style="flex:1;">
+            <h4>想要了解更多？加江信院新生攻略</h4>
+            <p>一手校园资讯 · 新生互助 · 共青校区专属</p>
+        </div>
+        <div class="arrow">›</div>
+    </div>
+
+    <!-- 答疑大按钮 -->
+    <div class="qa-block" onclick="openSheet('qa100')">
+        <div class="qa-mark">?</div>
+        <h3>答疑解惑 · 100问</h3>
+        <p>搜索你想知道的一切 →</p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <h3>江西信息应用职业技术学院</h3>
+        <div class="motto-footer">诚信 博学 创新 求实</div>
+        <div class="ename">JIANGXI VOCATIONAL & TECHNICAL COLLEGE OF INFORMATION APPLICATION</div>
+        <div class="copyright">2026级新生导览页 · 共青校区专属攻略<br>院校代码：12939</div>
+    </div>
+
+    <!-- 悬浮按钮 -->
+    <div class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↗</div>
+
+    <!-- 底部弹窗容器 -->
+    <div class="sheet-mask" id="sheetMask" onclick="closeSheet()"></div>
+    <div class="sheet-box" id="sheetBox">
+        <div class="sheet-header">
+            <div class="sheet-title" id="sheetTitle">标题</div>
+            <div class="sheet-close" onclick="closeSheet()">✕</div>
+        </div>
+        <div class="sheet-content" id="sheetContent"></div>
+    </div>
+
+    <!-- 隐藏的详情内容模板 -->
+    <div style="display:none;">
+        <div id="tpl-notice">
+            <h4>报到基本信息</h4>
+            <p>📍 地址：江西省九江市共青城市甘露镇信息大楼一号江西信息应用职业技术学院共青校区</p>
+            <p>📞 咨询：0792-3561188、0792-3561177</p>
+            <h4>必备材料</h4>
+            <p>录取通知书、高考准考证、身份证原件及复印件、户口本复印件、纸质档案、团员档案袋（团员证）、一寸二寸蓝，白，红底证件照</p>
+            <h4>报到流程</h4>
+            <p>校门核验 → 实训大楼领取资料盖章 →宿舍楼边找到对应专业辅导员提交材料→ 领钥匙 → 宿舍入住（选床位） → 女生寝室后门快递站旁边领取军训服</p>
+            <h4>缴费方式</h4>
+            <p>赣服通线上缴费 / 现场缴费（包括学杂费，空调使用费）</p>
+        </div>
+        <div id="tpl-list">
+            <h4>证件类</h4>
+            <p>身份证、录取通知书、档案、证件照、银行卡、社保卡、团员证</p>
+            <h4>生活用品</h4>
+            <p>衣物、鞋拖、洗护用品、防晒霜、插排（尽量买长一点的）、锁具</p>
+            <h4>电子用品</h4>
+            <p>手机、充电器、充电宝、耳机、电脑（按需）</p>
+            <h4>药品类</h4>
+            <p>感冒药、肠胃药、创可贴、驱蚊液、常用药</p>
+        </div>
+        <div id="tpl-traffic">
+            <h4>详细地址</h4>
+            <p>江西省九江市共青城市甘露镇信息大楼一号江西信息应用职业技术学院共青校区，邮编332020</p>
+            <h4>高铁方案</h4>
+            <p>12306买票到「共青城站」，打车10-15分钟直达，或者学校会安排公交车在高铁站等候</p>
+            <h4>自驾方案</h4>
+            <p>导航「江西信息应用职业技术学院共青校区」，校内有停车区</p>
+            <h4>迎新专车</h4>
+            <p>报到日高铁站有学校迎新专车，凭通知书免费乘坐</p>
+        </div>
+        <div id="tpl-military">
+            <h4>基本信息</h4>
+            <p>约20天，军训分为（早训，午训，晚训），早训在学校篮球场进行，午训，晚训校内操场进行，统一着装，计入综合素质学分</p>
+            <h4>必备物品</h4>
+            <p>高倍防晒霜、大容量水杯、软鞋垫、降温贴、润喉糖、吸汗内搭</p>
+            <h4>注意事项</h4>
+            <p>按时吃早餐、不舒服立刻打报告、多喝水、每日清洗服装</p>
+        </div>
+        <div id="tpl-app">
+            <h4>学习类</h4>
+            <p>学习通、学信网、企业微信</p>
+            <h4>生活类</h4>
+            <p>趣智校园（洗澡，直饮用水）、U净、支付宝/微信、淘宝（菜鸟驿站）、美团外卖</p>
+            <h4>工具类</h4>
+            <p>金山文档、WPS、百度网盘、大学搜题酱、豆包、deepSeek</p>
+        </div>
+        <div id="tpl-canteen">
+            <h4>食堂概况</h4>
+            <p>共三层，菜品丰富价格亲民，卫生严格管理</p>
+            <h4>各楼层</h4>
+            <p>1-2楼：大众正餐、奶茶、粉面瓦罐汤，特色小吃、麻辣烫、奶茶、小炒、均价6-10元/餐</p>
+            <p>3楼：生活超市、自助打印机、理发店、移动线下营业厅、室内台球厅、室内乒乓球、</p>
+            <h4>支付方式</h4>
+            <p>微信、支付宝均可</p>
+        </div>
+        <div id="tpl-dorm">
+            <h4>宿舍配置</h4>
+            <p>6人间，书桌上柜下柜、空调、校园网全覆盖</p>
+            <h4>卫浴热水</h4>
+            <p>独立洗浴，空气能热水器定时供应</p>
+            <h4>水电门禁</h4>
+            <p>线上缴费（使用中国建设银行卡进行）；周一到周五晚上10:30门禁，周六到周末晚上11：00门禁，不断电</p>
+            <h4>配套</h4>
+            <p>每层直饮水机（付费）、二楼有公共洗衣房（付费）、公共吹风机（付费）</p>
+        </div>
+        <div id="tpl-express">
+            <h4>收货地址</h4>
+            <p>江西省九江市共青城市甘露镇信息大楼一号江西信息应用职业技术学院共青校区</p>
+            <h4>取件方式</h4>
+            <p>校内菜鸟驿站，凭取件码自助取件</p>
+            <h4>开学寄件建议</h4>
+            <p>提前3-5天邮寄，写好姓名</p>
+        </div>
+        <div id="tpl-service">
+            <h4>超市</h4>
+            <p>校内生活超市，日用品零食文具齐全</p>
+            <h4>打印</h4>
+            <p>食堂三楼自助打印机，支持打印复印、证件照</p>
+            <h4>洗衣</h4>
+            <p>宿舍楼二楼公共洗衣房(洗衣机，洗鞋机）下载U净APP扫码启动</p>
+            <h4>ATM</h4>
+            <p>校内自助设备，支持主流银行卡</p>
+        </div>
+        <div id="tpl-hospital">
+            <h4>校内医务室</h4>
+            <p>日常常见病、外伤均可处理，医保可结算报销</p>
+            <h4>位置</h4>
+            <p>实训楼门口左手边一楼</p>
+            <h4>值班时间</h4>
+            <p>工作日全天，夜间有急诊值班</p>
+            <h4>校外就医</h4>
+            <p>重症建议去共青城市人民医院，打车约10分钟</p>
+        </div>
+        <div id="tpl-play">
+            <h4>自然景点</h4>
+            <p>富华山景区、大泽泰珍珠湖公园</p>
+            <h4>购物休闲</h4>
+            <p>大泽泰时代广场、天虹商场、大学城商业街</p>
+            <h4>美食</h4>
+            <p>校门口小吃街、甘露镇美食街</p>
+        </div>
+        <div id="tpl-department">
+            <h4>院系设置（7系1部）</h4>
+            <p>气象学院、软件与人工智能学院、电子与信息工程学院</p>
+            <p>测绘与空间信息学院、商务学院、体育学院</p>
+            <p>数字技术学院（共青校区·校企合作）、思政教科部</p>
+            <h4>重点专业</h4>
+            <p>软件技术、计算机网络技术为国家骨干专业；大气探测为国家级特色</p>
+        </div>
+        <div id="tpl-credit">
+            <h4>学分制</h4>
+            <p>修满专业规定总学分方可毕业</p>
+            <h4>课程分类</h4>
+            <p>必修课+线上线下选修课，60分及格拿学分</p>
+            <h4>挂科处理</h4>
+            <p>开学补考，补考未过需重修缴费</p>
+            <h4>创新学分</h4>
+            <p>技能证书、学科竞赛、社会实践可抵创新学分</p>
+        </div>
+        <div id="tpl-scholarship">
+            <h4>国家级</h4>
+            <p>国家奖学金10000元/年、励志奖学金5000元/年</p>
+            <p>国家助学金：一档4400、二档3300、三档2200</p>
+            <h4>校级</h4>
+            <p>一、二、三等奖学金，新生奖学金2000元</p>
+            <h4>资助政策</h4>
+            <p>生源地贷款最高12000元/年，校内勤工助学岗位</p>
+        </div>
+        <div id="tpl-library">
+            <h4>馆藏资源</h4>
+            <p>专业类、文学类、工具类、期刊类齐全</p>
+            <h4>开放时间</h4>
+            <p>周一至周日 上午9：30~12：00.下午14：30~17:30.晚上19:00~21:00</p>
+            <h4>借阅规则</h4>
+            <p>校园卡借阅，借期30天可续借</p>
+            <h4>自习区</h4>
+            <p>普通自习室，氛围浓厚</p>
+        </div>
+        <div id="tpl-building">
+            <h4>实训大楼</h4>
+            <p>理论课教室，空调多媒体全覆盖专业机房、实验室、实训设备</p>
+            <h4>阶梯教室</h4>
+            <p>大型讲座、公共课授课</p>
+            <h4>配套</h4>
+            <p>空调</p>
+        </div>
+        <div id="tpl-map">
+            <div class="item">
+                <div class="item-label">地点</div>
+                <div>主教学楼</div>
+                <div>位置：校园中心</div>
+                <div>说明：日常理论课上课地点</div>
+            </div>
+            <div class="item">
+                <div class="item-label">地点</div>
+                <div>阶梯教室</div>
+                <div>位置：教学楼东侧，西侧</div>
+                <div>说明：线下选修课，部分课程</div>
+            </div>
+            <div class="item">
+                <div class="item-label">地点</div>
+                <div>图书馆</div>
+                <div>位置：实训大楼门口右侧一楼</div>
+                <div>说明：藏书与自习区域</div>
+            </div>
+            <div class="item">
+                <div class="item-label">地点</div>
+                <div>学生食堂</div>
+                <div>位置：女生宿舍楼右侧</div>
+                <div>说明：三层餐饮服务</div>
+            </div>
+            <div class="item">
+                <div class="item-label">地点</div>
+                <div>学生公寓</div>
+                <div>位置：校园北部生活区</div>
+                <div>说明：学生住宿区域</div>
+            </div>
+            <div class="item">
+                <div class="item-label">地点</div>
+                <div>田径场</div>
+                <div>位置：大门口右手边沿着大路一直走</div>
+                <div>说明：军训、体育课、运动场地</div>
+            </div>
+        </div>
+        <div id="tpl-scenery">
+            <h4>春季</h4>
+            <p>花卉盛开，桃花樱花次第开放</p>
+            <h4>夏季</h4>
+            <p>绿树成荫，湖畔晚风凉爽</p>
+            <h4>秋季</h4>
+            <p>银杏金黄，秋高气爽</p>
+            <h4>冬季</h4>
+            <p>偶有降雪，银装素裹</p>
+            <h4>打卡点</h4>
+            <p>校门石碑、图书馆前、湖畔步道、操场看台</p>
+        </div>
+        <div id="tpl-history">
+            <h4>发展历程</h4>
+            <p>1956年：江西省气象局气象干部培训班</p>
+            <p>1977年：设立南昌气象学校</p>
+            <p>1994年：全国重点中专</p>
+            <p>2002年：升格为江西信息应用职业技术学院</p>
+            <p>2012年：全国首批定向直招士官试点院校</p>
+            <p>2019年：共青校区首批新生入学</p>
+        </div>
+        <div id="tpl-song">
+            <h4>校歌名称</h4>
+            <p>《信息之光》</p>
+            <h4>校歌内涵</h4>
+            <p>传承气象底蕴，融入「诚信、博学、创新、求实」校训精神</p>
+            <h4>学唱安排</h4>
+            <p>新生入学教育期间组织学唱</p>
+        </div>
+        <div id="tpl-calendar">
+            <h4>秋季学期</h4>
+            <p>9月初：新生报到、入学教育</p>
+            <p>9月中-9月底：新生军训</p>
+            <p>10月初：国庆假期，正式开课</p>
+            <p>1月中：期末考试，放寒假</p>
+            <h4>春季学期</h4>
+            <p>2月底-3月初：开学</p>
+            <p>7月初：期末考试，放暑假</p>
+            <p>具体以当年官方校历为准</p>
+        </div>
+        <div id="tpl-club">
+            <h4>兴趣类</h4>
+            <p>剪辑社，动漫社、摄影社、书法社、音乐社、街舞社</p>
+            <h4>专业类</h4>
+            <p>心理协会，计算机协会</p>
+            <h4>体育类</h4>
+            <p>篮球社、羽毛球社、乒乓球社</p>
+            <h4>实践类</h4>
+            <p>志愿者协会、广播站、新媒体中心、学生会</p>
+            <p>开学后百团大战招新，可获第二课堂学分</p>
+        </div>
+        <div id="tpl-official">
+            <h4>官方公众号</h4>
+            <p>江西信息应用职业技术学院（主号）</p>
+            <p>江信院团委（团学活动、第二课堂）</p>
+            <p>江西信息应用职业技术学院招生办</p>
+            <p>微信搜索名称即可关注</p>
+        </div>
+        <div id="tpl-group">
+            <h4>防骗提示</h4>
+            <p>1. 凡是要求转账、缴费的都是诈骗</p>
+            <p>2. 不泄露身份证、银行卡、验证码</p>
+            <p>3. 院系专属群由班助/辅导员邀请加入</p>
+            <h4>群内服务</h4>
+            <p>学长学姐答疑，交流开学准备、专业学习</p>
+        </div>
+
+        <!-- 百问百答 -->
+        <div id="tpl-qa100">
+            <input type="text" class="qa-search" id="qaSearch" placeholder="🔍 搜索问题关键词..." oninput="searchQA()">
+            <div class="qa-count" id="qaCount">共 30 条</div>
+            <div id="qaList">
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">报到需要带什么证件？<span class="arrow">›</span></div>
+                    <div class="qa-answer">录取通知书、高考准考证、身份证原件及复印件、高中纸质档案、党团组织关系材料、一寸二寸证件照。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">学费怎么交？<span class="arrow">›</span></div>
+                    <div class="qa-answer">可提前通过学校官网缴费通道线上缴纳，也可报到现场扫码缴费。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">助学贷款怎么办理？<span class="arrow">›</span></div>
+                    <div class="qa-answer">生源地助学贷款在户籍所在地教育局学生资助管理中心办理，最高12000元/年，在校期间免息，报到后将回执单交给学校即可。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">报到流程是什么？<span class="arrow">›</span></div>
+                    <div class="qa-answer">校门身份核验→院系报到处签到→领取校园卡、军训服、宿舍钥匙→前往公寓办理入住→晚间班级见面会。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">家长可以进校吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">开学报到日家长可凭身份证陪同入校，协助办理报到手续；日常入校需遵守学校访客管理规定。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">行李可以提前邮寄吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">可以提前3-5天邮寄，地址填写江西省九江市共青城市信息大道1号江西信息应用职业技术学院共青校区，备注姓名和专业。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">到校后怎么找宿舍？<span class="arrow">›</span></div>
+                    <div class="qa-answer">报到时院系会分配宿舍并发放钥匙，宿舍号和床位号提前安排好，也有志愿者引导前往宿舍区域。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">迟到了怎么办？<span class="arrow">›</span></div>
+                    <div class="qa-answer">如有特殊情况不能按时报到，请提前向学校招生办请假，说明原因和预计到校时间，无故逾期不报到会取消入学资格。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">宿舍几人间？<span class="arrow">›</span></div>
+                    <div class="qa-answer">共青校区宿舍为4-6人间标准公寓，配备书桌、衣柜、空调。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">宿舍有空调吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">所有宿舍均配备空调，电费超出免费额度后自行缴纳。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">宿舍有独立卫生间吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">宿舍配备独立洗浴设施，定时供应热水。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">宿舍有热水吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">采用空气能热水器供应热水，每天固定时段供应，刷校园卡使用。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">宿舍晚上断电吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">共青校区晚间统一门禁，正常供电不断电，需遵守作息时间，禁止熬夜喧哗。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">可以带电脑吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">可以携带电脑，很多专业课程需要用到电脑，宿舍有校园网接口和WiFi覆盖。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">军训多长时间？<span class="arrow">›</span></div>
+                    <div class="qa-answer">新生军训约14天，在校区内进行，具体以当年安排为准。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">军训可以请假吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">身体不适可短期请假，有重大疾病或特殊体质可凭医院证明申请免训或缓训。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">食堂饭菜贵吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">食堂价格亲民，普通正餐一餐6-10元，丰俭由人。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">校园卡怎么充值？<span class="arrow">›</span></div>
+                    <div class="qa-answer">可通过校园APP线上充值，也可到食堂窗口现金充值。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">学校有几个食堂？<span class="arrow">›</span></div>
+                    <div class="qa-answer">共青校区有一座三层食堂，1-2楼大众餐，3楼特色小吃。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">快递在哪里取？<span class="arrow">›</span></div>
+                    <div class="qa-answer">校内设有菜鸟驿站，凭取件码自助取件，主流快递都能到。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">可以专升本吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">可以专升本，大三可参加江西省专升本统一考试，学校有相关辅导和政策支持。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">挂科了怎么办？<span class="arrow">›</span></div>
+                    <div class="qa-answer">挂科后开学有一次补考机会，补考未通过需要重修并缴纳重修费。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">奖学金怎么评？<span class="arrow">›</span></div>
+                    <div class="qa-answer">根据学业成绩、综测表现综合评定，国家奖学金8000元/年，励志奖学金5000元/年。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">共青校区和南昌校区区别？<span class="arrow">›</span></div>
+                    <div class="qa-answer">南昌青云谱校区是老校区，以传统优势专业为主；共青校区是新校区，设施更新，以数字技术类校企合作专业为主。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">学校管得严吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">日常教学管理规范，宿舍有门禁，考勤纳入平时成绩，整体宽严相济。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">周末可以出校吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">周末可以正常出校，按时归寝即可。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">图书馆要刷卡进吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">进入图书馆和借阅图书都需要刷校园卡。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">校园网怎么办理？<span class="arrow">›</span></div>
+                    <div class="qa-answer">报到现场运营商网点可办理校园套餐，开通校园网账号后全校区WiFi覆盖使用。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">学校有医务室吗？<span class="arrow">›</span></div>
+                    <div class="qa-answer">校内设有医务室，日常小病小伤都可以处理，凭校园卡结算优惠。</div>
+                </div>
+                <div class="qa-item" onclick="toggleQA(this)">
+                    <div class="qa-question">学校有多少社团？<span class="arrow">›</span></div>
+                    <div class="qa-answer">有数十个各类社团，涵盖兴趣、专业、体育、实践四大类，开学后百团大战招新。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引流弹窗 -->
+    <div id="popupMask" class="popup-mask">
+        <div class="popup-box">
+            <div class="popup-avatar"><div class="chat-icon">•••</div></div>
+            <h3 class="popup-title">江信院表白墙百事通</h3>
+            <p class="popup-desc">江西信息应用职业技术学院共青校区<br>复制加V，在校无忧</p>
+            <div class="wx-box">
+                <p class="wx-label">微信号 / 手机号</p>
+                <p class="wx-number" id="wxNumber">jxcia2026</p>
+                <p class="wx-tip">长按号码可复制</p>
+            </div>
+            <button class="copy-btn" id="copyBtn">一键复制微信号</button>
+            <p class="close-text" id="closeBtn">稍后再说</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== 底部弹窗核心函数 ==========
+        function openSheet(type) {
+            const mask = document.getElementById('sheetMask');
+            const box = document.getElementById('sheetBox');
+            const titleEl = document.getElementById('sheetTitle');
+            const contentEl = document.getElementById('sheetContent');
+            
+            // 填充内容
+            const tpl = document.getElementById('tpl-' + type);
+            if(tpl) {
+                // 获取卡片标题
+                const cardTitle = document.querySelector(`[onclick="openSheet('${type}')"] .card-title`);
+                titleEl.innerText = cardTitle ? cardTitle.innerText : '详情';
+                contentEl.innerHTML = tpl.innerHTML;
+            }
+
+            // 显示弹窗
+            mask.style.display = 'block';
+            setTimeout(() => {
+                box.classList.add('show');
+            }, 10);
+
+            // 如果是百问百答，重置搜索
+            if(type === 'qa100') {
+                document.getElementById('qaSearch').value = '';
+                searchQA();
+            }
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSheet() {
+            const mask = document.getElementById('sheetMask');
+            const box = document.getElementById('sheetBox');
+            box.classList.remove('show');
+            setTimeout(() => {
+                mask.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // ========== 百问百答搜索 ==========
+        function searchQA() {
+            const keyword = document.getElementById('qaSearch').value.trim();
+            const items = document.querySelectorAll('#qaList .qa-item');
+            let count = 0;
+            items.forEach(item => {
+                const question = item.querySelector('.qa-question').innerText;
+                if(question.includes(keyword)) {
+                    item.style.display = 'block';
+                    count++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            document.getElementById('qaCount').innerText = '共 ' + count + ' 条';
+        }
+
+        // 问答展开收起
+        function toggleQA(el) {
+            el.classList.toggle('active');
+        }
+
+        // ========== 引流弹窗 ==========
+        window.onload = function() {
+            setTimeout(function() {
+                document.getElementById('popupMask').style.display = 'flex';
+            }, 500);
+        }
+
+        function showPopup() {
+            document.getElementById('popupMask').style.display = 'flex';
+        }
+
+        document.getElementById('closeBtn').onclick = function() {
+            document.getElementById('popupMask').style.display = 'none';
+        }
+
+        document.getElementById('popupMask').onclick = function(e) {
+            if(e.target.id === 'popupMask') {
+                document.getElementById('popupMask').style.display = 'none';
+            }
+        }
+
+        // 一键复制微信号
+        document.getElementById('copyBtn').onclick = function() {
+            const wxText = document.getElementById('wxNumber').innerText;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(wxText).then(() => {
+                    alert('微信号已复制，快去微信添加吧');
+                }).catch(() => {
+                    fallbackCopy(wxText);
+                });
+            } else {
+                fallbackCopy(wxText);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const input = document.createElement('input');
+            input.value = text;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            try {
+                document.execCommand('copy');
+                alert('微信号已复制，快去微信添加吧');
+            } catch (err) {
+                alert('复制失败，请手动长按复制');
+            }
+            document.body.removeChild(input);
+        }
+    </script>
+</body>
+</html>
